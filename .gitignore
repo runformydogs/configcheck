@@ -1,0 +1,13 @@
+/bin/
+/dist/
+/configcheck
+/configcheck.exe
+*.exe
+*.test
+*.out
+*.prof
+coverage.*
+*.log
+.idea/
+.vscode/
+.DS_Store
