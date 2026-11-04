@@ -1,18 +1,40 @@
-version: 2.2
-debug: true
-log:
-  level: debug
-storage:
-  digest-algorithm: MD5
-db:
-  password: hunter2
-  passwordless: true
+app:
+  name: "legacy-insecure-app"
+  debug: true
+  log:
+    level: debug # Нарушение: debug logging
+    format: text
+
 server:
-  host: 0.0.0.0
-  allowed: 10.0.0.0/8
-tls:
-  verify: false
-safe:
-  skip_verify: false
-  hash: SHA256
-  password: ${DB_PASSWORD}
+  host: "0.0.0.0" # Нарушение: bind-all-interfaces
+  port: 8080
+  tls:
+    enabled: false # Нарушение: tls-disabled
+    verify: false  # Нарушение: tls-verify-disabled
+    min_version: "TLS1.0" # Нарушение: old-tls-protocol
+  admin_ip: "0.0.0.0/0" # Нарушение: open-cidr
+
+database:
+  host: "localhost"
+  port: 3306
+  user: "root"
+  password: "SuperSecretPassword123!" # Нарушение: plaintext-password
+  api_key: "AKIAIOSFODNN7EXAMPLE"     # Нарушение: plaintext-password
+
+storage:
+  provider: "s3"
+  bucket: "public-data"
+  digest_algorithm: "MD5" # Нарушение: weak-crypto
+
+auth:
+  algorithm: "DES" # Нарушение: weak-crypto
+  jwt_secret: "my_jwt_secret_key" # Нарушение: plaintext-password
+
+cors:
+  allowed_origins:
+    - "*" # Нарушение: wildcard-access
+    - "http://localhost:3000"
+
+filesystem:
+  upload_dir: "/var/www/uploads"
+  permissions: "0777" # Нарушение: wide-permissions

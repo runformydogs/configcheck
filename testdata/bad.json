@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "json-app",
+    "log": {
+      "level": "trace"
+    }
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "tls": {
+      "insecure_skip_verify": true
+    }
+  },
+  "database": {
+    "password": "admin123"
+  },
+  "cors": {
+    "allowed_origins": "*"
+  }
+}

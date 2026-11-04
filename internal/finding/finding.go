@@ -1,6 +1,7 @@
 package finding
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
@@ -28,6 +29,10 @@ func (s Severity) String() string {
 	return "UNKNOWN"
 }
 
+func (s Severity) MarshalJSON() ([]byte, error) {
+	return json.Marshal(s.String())
+}
+
 func ParseSeverity(s string) (Severity, error) {
 	switch strings.ToLower(strings.TrimSpace(s)) {
 	case "low":
@@ -41,9 +46,9 @@ func ParseSeverity(s string) (Severity, error) {
 }
 
 type Finding struct {
-	RuleID         string
-	KeyPath        string
-	Severity       Severity
-	Message        string
-	Recommendation string
+	RuleID         string   `json:"rule_id"`
+	KeyPath        string   `json:"key_path"`
+	Severity       Severity `json:"severity"`
+	Message        string   `json:"message"`
+	Recommendation string   `json:"recommendation"`
 }

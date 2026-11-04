@@ -1,0 +1,9 @@
+log:
+  level: info
+  format: text
+http:
+  enabled: true
+  addr: ":8080"
+grpc:
+  enabled: true
+  addr: ":9090"

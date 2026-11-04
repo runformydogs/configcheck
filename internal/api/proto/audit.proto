@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package audit;
+
+option go_package = "github.com/runformydogs/configcheck/internal/api/pb";
+
+message CheckRequest {
+  bytes config = 1;
+}
+
+message Finding {
+  string rule_id = 1;
+  string key_path = 2;
+  string severity = 3;
+  string message = 4;
+  string recommendation = 5;
+}
+
+message CheckResponse {
+  repeated Finding findings = 1;
+  int32 count = 2;
+  string error = 3;
+}
+
+service AuditService {
+  rpc Check (CheckRequest) returns (CheckResponse);
+}
