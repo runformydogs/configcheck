@@ -1,0 +1,18 @@
+version: 2.2
+debug: true
+log:
+  level: debug
+storage:
+  digest-algorithm: MD5
+db:
+  password: hunter2
+  passwordless: true
+server:
+  host: 0.0.0.0
+  allowed: 10.0.0.0/8
+tls:
+  verify: false
+safe:
+  skip_verify: false
+  hash: SHA256
+  password: ${DB_PASSWORD}

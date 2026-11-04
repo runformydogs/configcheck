@@ -1,0 +1,13 @@
+- id: debug-mode
+  severity: MEDIUM
+  keys: [debug]
+  values: ["true", "yes", "on"]
+  message: "включён режим отладки"
+  recommendation: "Отключите debug в production."
+
+- id: debug-logging
+  severity: LOW
+  keys: [level, loglevel]
+  values: [debug, trace]
+  message: "логирование в debug-режиме"
+  recommendation: "Поменяйте режим на более избирательный (info+)."

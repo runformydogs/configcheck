@@ -1,0 +1,22 @@
+- id: tls-verify-disabled
+  severity: HIGH
+  keys: [verify]
+  except: [skip, insecure]
+  values: ["false", "no", "off"]
+  message: "проверка TLS-сертификата отключена"
+  recommendation: "Включите проверку сертификатов."
+
+- id: tls-insecure-skip
+  severity: HIGH
+  keys: [insecure, skip_verify]
+  values: ["true", "yes", "on"]
+  message: "TLS-проверка пропускается (insecure/skip_verify)"
+  recommendation: "Уберите опцию и добавьте корневой сертификат в доверенные."
+
+- id: tls-disabled
+  severity: HIGH
+  keys: [tls, ssl, https, tls_enabled, ssl_enabled]
+  except: [verify, skip, insecure]
+  values: ["false", "no", "off"]
+  message: "TLS отключён"
+  recommendation: "Включите TLS для всех сетевых соединений."

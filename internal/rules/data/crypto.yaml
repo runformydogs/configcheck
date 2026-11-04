@@ -1,0 +1,20 @@
+- id: weak-crypto
+  severity: HIGH
+  keys: [algorithm, algo, digest, hash, cipher, method]
+  values: [md4, md5, des, 3des, rc4]
+  message: "слишком слабый алгоритм - {value}"
+  recommendation: "Замените его на более безопасный (SHA-256+, AES-GCM)."
+
+- id: weak-crypto-sha1
+  severity: MEDIUM
+  keys: [algorithm, algo, digest, hash, cipher, method]
+  values: [sha1]
+  message: "устаревший алгоритм - {value}"
+  recommendation: "Замените на SHA-256 или выше."
+
+- id: old-tls-protocol
+  severity: HIGH
+  keys: [min_version, tls_version, ssl_protocol, protocol]
+  values: [sslv2, sslv3, tls1, tls1.0, tls1.1, tlsv1, tlsv1.0, tlsv1.1]
+  message: "устаревшая версия протокола - {value}"
+  recommendation: "Используйте TLS 1.2 или выше."

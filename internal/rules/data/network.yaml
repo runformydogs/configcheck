@@ -1,0 +1,31 @@
+- id: bind-all-interfaces
+  severity: MEDIUM
+  regexp: true
+  values:
+    - '(^|\D)0\.0\.0\.0([^\d/]|$)'
+    - '\[::\]'
+  message: "сервис доступен на всех сетевых интерфейсах ({value})"
+  recommendation: "Укажите конкретный адрес (например, 127.0.0.1) или ограничьте доступ файрволом."
+
+- id: open-cidr
+  severity: HIGH
+  regexp: true
+  values:
+    - '(^|\D)0\.0\.0\.0/0'
+    - '::/0'
+  message: "доступ открыт для любых адресов ({value})"
+  recommendation: "Ограничьте список разрешённых подсетей."
+
+- id: wide-permissions
+  severity: MEDIUM
+  keys: [mode, perm, perms, permission, permissions]
+  values: ["0777", "777", "0o777", "511", "0666", "666", "0o666", "438"]
+  message: "слишком широкие права доступа - {value}"
+  recommendation: "Выдайте минимально необходимые права (например, 0640 или 0600)."
+
+- id: wildcard-access
+  severity: MEDIUM
+  keys: [origins, origin, hosts, allow, allowed]
+  values: ["*"]
+  message: "доступ разрешён для всех (*)"
+  recommendation: "Перечислите конкретные разрешённые источники."
