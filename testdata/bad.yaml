@@ -2,39 +2,38 @@ app:
   name: "legacy-insecure-app"
   debug: true
   log:
-    level: debug # Нарушение: debug logging
+    level: debug
     format: text
 
 server:
-  host: "0.0.0.0" # Нарушение: bind-all-interfaces
+  host: "0.0.0.0"
   port: 8080
   tls:
-    enabled: false # Нарушение: tls-disabled
-    verify: false  # Нарушение: tls-verify-disabled
-    min_version: "TLS1.0" # Нарушение: old-tls-protocol
-  admin_ip: "0.0.0.0/0" # Нарушение: open-cidr
+    enabled: false
+    verify: false
+    min_version: "TLS1.0"
+  admin_ip: "0.0.0.0/0"
 
 database:
   host: "localhost"
   port: 3306
   user: "root"
-  password: "SuperSecretPassword123!" # Нарушение: plaintext-password
-  api_key: "AKIAIOSFODNN7EXAMPLE"     # Нарушение: plaintext-password
+  password: "SuperSecretPassword123!"
+  api_key: "AKIAIOSFODNN7EXAMPLE"
 
 storage:
   provider: "s3"
   bucket: "public-data"
-  digest_algorithm: "MD5" # Нарушение: weak-crypto
+  digest_algorithm: "MD5"
 
 auth:
-  algorithm: "DES" # Нарушение: weak-crypto
-  jwt_secret: "my_jwt_secret_key" # Нарушение: plaintext-password
+  algorithm: "DES"
+  jwt_secret: "my_jwt_secret_key"
 
 cors:
   allowed_origins:
-    - "*" # Нарушение: wildcard-access
+    - "*"
     - "http://localhost:3000"
 
 filesystem:
   upload_dir: "/var/www/uploads"
-  permissions: "0777" # Нарушение: wide-permissions

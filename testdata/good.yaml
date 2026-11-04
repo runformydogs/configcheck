@@ -33,4 +33,4 @@ cors:
 
 filesystem:
   upload_dir: "/var/www/uploads"
-  permissions: "0640" # Безопасные права
+  permissions: "0640"
